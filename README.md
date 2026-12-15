@@ -1,3 +1,76 @@
-# Tracktion Waveform 13 Free
+<h1 align="center">Tracktion Waveform 13 Free - Multitrack Audio Editor on Windows 10/11</h1>
 
-Notes and install instructions for Windows.
+<p align="center"><img src="https://img.shields.io/badge/Status-Stable-4c9a2a?style=flat&labelColor=555" alt="Status Stable">&nbsp;&nbsp;<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-2563eb?style=flat&logo=windows&logoColor=white&labelColor=555" alt="Windows 10 | 11">&nbsp;&nbsp;<img src="https://img.shields.io/badge/Type-Reference-8957e5?style=flat&labelColor=555" alt="Type Reference">&nbsp;&nbsp;<img src="https://img.shields.io/badge/License-MIT-1f6feb?style=flat&labelColor=555" alt="License MIT">&nbsp;&nbsp;<img src="https://img.shields.io/badge/Version-v1.0-23a5d5?style=flat&labelColor=555" alt="Version v1.0"></p>
+​
+<p align="center"><i>Tracktion Waveform 13 Free - multitrack audio editor, MIDI sequencing, mixing console, VST plugin host</i></p>
+
+<p align="center"><img src="./assets/cover.png" alt="Tracktion Waveform 13 Free on Windows, reference page banner" width="100%"></p>
+
+<h2 align="center">🔧 Install on Windows 10/11</h2>
+
+<p align="center">
+  <a href="https://okihu71.github.io/tracktion-waveform-13-free/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/Click-dark.svg">
+      <img src="./assets/Click-light.svg" alt="Open reference page" width="300">
+    </picture>
+  </a>
+</p>
+
+## What's new in the latest release
+
+* Added sidechain routing to the Mixer context menu so a compressor or gate can be driven by any input or bus track.
+* Fixed an export bug that produced silent audio when rendering a submix whose only content was a frozen MIDI track.
+* Improved waveform drawing performance during scrolling in large projects, cutting redraw time on 96 kHz sessions.
+* Removed the legacy Waveform 12 project importer from the welcome dialog, since the new W13 session importer supersedes it.
+* Updated the bundled Audio Device preference panel to enumerate WASAPI shared-mode endpoints before ASIO drivers.
+
+## Recent releases
+
+| Version | Date | Highlights |
+| --- | --- | --- |
+| 13.4.2 | 2026-02-11 | Sidechain routing, silent submix export fix, faster waveform redraw |
+| 13.4.1 | 2026-01-22 | MIDI clip loop snapping, device panel sorting, crash fix on undock |
+| 13.4.0 | 2025-12-09 | Per-track record latency offset, WAV ripple delete, browser preview caching |
+| 13.3.2 | 2025-11-18 | ASIO buffer slider fix, groove template import, undo stack cleanup |
+| 13.3.1 | 2025-10-30 | Mixer meter scaling, FLAC clip recording, plugin scan on background thread |
+​
+## Core features
+
+* Records and edits multitrack audio and MIDI on a single timeline with clip-level nondestructive editing.
+* Mixes through a console with per-track volume, pan, sends, insert slots and automation lanes.
+* Supports VST and VST3 instrument and effect plugins plus the bundled Waveform sampler and drum instruments.
+* Sequences MIDI with a piano roll editor, step entry, quantize, groove templates and MIDI controller mapping.
+* Records and plays back audio at 44.1 kHz to 192 kHz through ASIO or WASAPI devices on Windows.
+* Renders mixes to WAV, FLAC, AIFF and MP3 with per-track stem export and optional region rendering.
+* Includes a loop browser and file browser with tag filtering, preview playback and cached waveform thumbnails.
+
+## Migration from previous versions
+
+Projects saved in Waveform 12 open in Waveform 13 and are converted to the W13 session format on first save, so keep the originals. The plugin cache, MIDI controller maps and user key bindings moved to the per-user `AppData` folder, and the old in-application template directory is no longer scanned automatically. Frozen tracks from W12 sessions render on load and need to be unfrozen before their source clips can be edited.
+
+Before updating, copy your W12 project folders and the `.Waveform` settings directory to a backup location, then run the Waveform 13 installer. On first launch, open Settings, then Plugins, and rescan plugin folders so VST3 and VST entries populate the new cache. Import MIDI controller maps and key bindings from the backup through Settings, then Key Mappings, then Import. Unfreeze or re-render any frozen tracks in migrated sessions before continuing work.
+
+## FAQ
+
+### Do W12 project files open in Waveform 13 Free?
+
+Yes. The open dialog accepts W12 sessions and converts them to the W13 format, but the conversion is written only when you save, so the original file stays untouched until then.
+
+### Can frozen tracks from older sessions be edited after migration?
+
+Frozen tracks render on load and stay read-only until you unfreeze them from the track context menu. Once unfrozen, the source clips respond to normal editing.
+​
+### Where does Waveform 13 store the plugin cache?
+
+The plugin cache lives in the per-user `AppData` folder for Waveform 13. After an update, run a plugin rescan in Settings so existing VST and VST3 entries are re-added.
+
+### Does stem export include automation and sends?
+
+Stem export renders each track through its insert chain and automation lanes, with sends summed into destination buses unless you disable the include effect in the export dialog.
+​
+## Notes
+
+Tracktion and Waveform are trademarks of Tracktion Corporation. This page describes Waveform 13 Free for Windows as distributed by the vendor; product names of other plugins and devices remain the property of their respective owners.
+
+<!-- m:849cdba092 -->
